@@ -24,4 +24,4 @@ jobs:
       - run: npm test
       - run: npm run demo
       - run: node src/cli.mjs --pack packs/anthropic-usage/v1.json --baseline .acceptance/baseline.json --candidate .acceptance/candidate.json --revision 2222222222222222222222222222222222222222
-      - run: node src/cli.mjs --pack packs/anthropic-usage/v1.json --baseline examples/genkit/baseline.json --candidate examples/genkit/candidate.json --revision 2d469a37680f92b12ce61b4dd7945a0755aba44c
+      - run: npm run check:genkit

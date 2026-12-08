@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "route": "anthropic-stable",
+  "revision": "2d469a37680f92b12ce61b4dd7945a0755aba44c",
+  "packSha256": "0e5207480378a41c9e173ffffe4c6f5687d47d119992c44475eec223fc084ab4",
+  "cases": [
+    {
+      "id": "ordinary-request",
+      "inputTokens": 125
+    },
+    {
+      "id": "cache-hit",
+      "inputTokens": 500
+    },
+    {
+      "id": "cache-write",
+      "inputTokens": 300
+    },
+    {
+      "id": "mixed-cache",
+      "inputTokens": 1200
+    },
+    {
+      "id": "zero-input",
+      "inputTokens": 0
+    }
+  ]
+}

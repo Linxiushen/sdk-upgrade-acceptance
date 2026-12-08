@@ -1,6 +1,6 @@
 {
   "name": "sdk-upgrade-acceptance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node examples/demo.mjs"
+    "demo": "node examples/demo.mjs",
+    "check:genkit": "node examples/genkit/check.mjs"
   }
 }

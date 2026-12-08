@@ -55,7 +55,7 @@ Exit code `0` means every candidate case passed. Code `1` means a count differed
 
 Genkit's Anthropic and Vertex AI integrations provided the original use case. In the PR's regression fixture, 7 uncached input tokens, 8,993 cache-read tokens, and 1,000 cache-creation tokens should yield an aggregate of 10,000 input tokens. The PR is open as of December 8, 2026. The demo above uses independent synthetic fixtures for the same accounting contract. [Genkit upstream PR #7255](https://github.com/genkit-ai/genkit/pull/7255)
 
-Replay through the actual stable and beta Genkit Anthropic clients recorded three mismatches at the baseline and five passing scenarios at the PR head. The repository includes both captures, the loopback probe, and the build commands. [Reproduce the Genkit case](examples/genkit/README.md)
+The real SDK replay covers Anthropic Stable, Anthropic Beta, Vertex AI Model Garden Legacy, and Vertex AI Model Garden v2. All four routes passed 2 of 5 cases at the baseline and 5 of 5 at the PR head. Run `npm run check:genkit` to verify the eight saved captures. [Reproduce the Genkit case](examples/genkit/README.md)
 
 ## Pilot inquiries
 

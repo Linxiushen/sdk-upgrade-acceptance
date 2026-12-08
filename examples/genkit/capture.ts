@@ -13,8 +13,9 @@ const model = 'claude-3-5-haiku';
 const placeholderKey = 'local-replay-placeholder';
 
 async function main() {
-  const [packPath] = process.argv.slice(2);
-  assert(packPath, 'Pass the path to the Anthropic usage pack.');
+  const [packPath, route, ...extra] = process.argv.slice(2);
+  assert(packPath && extra.length === 0 && (route === undefined || route === 'stable' || route === 'beta'),
+    'Usage: capture.ts PACK [stable|beta]');
   const packBytes = readFileSync(packPath);
   const pack = JSON.parse(packBytes.toString('utf8')) as {
     schemaVersion: number;
@@ -64,24 +65,32 @@ async function main() {
   process.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:' + address.port;
 
   try {
-    const stable = genkit({ plugins: [anthropic({ apiKey: placeholderKey, apiVersion: 'stable' })] });
-    const beta = genkit({ plugins: [anthropic({ apiKey: placeholderKey, apiVersion: 'beta' })] });
+    const routes = route ? [route] : (['stable', 'beta'] as const);
+    const clients = routes.map((apiVersion) =>
+      genkit({ plugins: [anthropic({ apiKey: placeholderKey, apiVersion })] })
+    );
+    const expectedPaths = routes.map((apiVersion) =>
+      apiVersion === 'stable' ? '/v1/messages' : '/v1/messages?beta=true'
+    );
     const request = { model: 'anthropic/' + model, prompt: 'Replay' };
     const cases = [];
     for (const { id, providerUsage: usage } of pack.cases) {
       providerUsage = usage;
       requestPaths = [];
-      const stableResponse = await stable.generate(request);
-      const betaResponse = await beta.generate(request);
-      assert.deepEqual(requestPaths, ['/v1/messages', '/v1/messages?beta=true'], id);
-      assert.equal(stableResponse.text, 'Synthetic response.', id);
-      assert.equal(betaResponse.text, stableResponse.text, id);
-      assert.equal(betaResponse.usage?.inputTokens, stableResponse.usage?.inputTokens, id);
-      const inputTokens = stableResponse.usage?.inputTokens;
+      const counts = [];
+      for (const ai of clients) {
+        const response = await ai.generate(request);
+        assert.equal(response.text, 'Synthetic response.', id);
+        counts.push(response.usage?.inputTokens);
+      }
+      assert.deepEqual(requestPaths, expectedPaths, id);
+      const [inputTokens] = counts;
       assert(typeof inputTokens === 'number' && Number.isSafeInteger(inputTokens) && inputTokens >= 0, id);
+      assert(counts.every((count) => count === inputTokens), id);
       cases.push({ id, inputTokens });
     }
-    console.log(JSON.stringify({ schemaVersion: 1, revision, packSha256, cases }, null, 2));
+    const capture = { schemaVersion: 1, revision, packSha256, cases };
+    console.log(JSON.stringify(route ? { ...capture, route: 'anthropic-' + route } : capture, null, 2));
   } finally {
     const closed = once(server, 'close');
     server.close();
