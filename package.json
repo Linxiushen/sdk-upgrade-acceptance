@@ -1,0 +1,15 @@
+{
+  "name": "sdk-upgrade-acceptance",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Replay SDK usage contracts against a baseline and a candidate revision.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.mjs"
+  }
+}

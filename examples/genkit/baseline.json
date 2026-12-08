@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "revision": "66269054149617493b8e8d32bfb95bc5f3daddcd",
+  "packSha256": "0e5207480378a41c9e173ffffe4c6f5687d47d119992c44475eec223fc084ab4",
+  "cases": [
+    {
+      "id": "ordinary-request",
+      "inputTokens": 125
+    },
+    {
+      "id": "cache-hit",
+      "inputTokens": 20
+    },
+    {
+      "id": "cache-write",
+      "inputTokens": 12
+    },
+    {
+      "id": "mixed-cache",
+      "inputTokens": 32
+    },
+    {
+      "id": "zero-input",
+      "inputTokens": 0
+    }
+  ]
+}

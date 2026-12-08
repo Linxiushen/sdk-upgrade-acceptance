@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "anthropic-input-usage",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "ordinary-request",
+      "description": "Count uncached input when cache fields are absent.",
+      "providerUsage": {
+        "input_tokens": 125
+      },
+      "expectedInputTokens": 125
+    },
+    {
+      "id": "cache-hit",
+      "description": "Count uncached tokens and cache reads.",
+      "providerUsage": {
+        "input_tokens": 20,
+        "cache_read_input_tokens": 480
+      },
+      "expectedInputTokens": 500
+    },
+    {
+      "id": "cache-write",
+      "description": "Count uncached tokens and cache creation.",
+      "providerUsage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 288
+      },
+      "expectedInputTokens": 300
+    },
+    {
+      "id": "mixed-cache",
+      "description": "Count all three input components exactly once.",
+      "providerUsage": {
+        "input_tokens": 32,
+        "cache_creation_input_tokens": 400,
+        "cache_read_input_tokens": 768
+      },
+      "expectedInputTokens": 1200
+    },
+    {
+      "id": "zero-input",
+      "description": "Accept zero input when all reported counters are zero.",
+      "providerUsage": {
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      },
+      "expectedInputTokens": 0
+    }
+  ]
+}
